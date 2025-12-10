@@ -121,12 +121,30 @@ h1 {
     display: inline-block;
     margin-bottom: 20px;
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    position: relative;
 }
 
 #qrCode {
     display: block;
     max-width: 100%;
     height: auto;
+    -webkit-touch-callout: default; /* Enable long-press on iOS */
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.qr-hint {
+    margin-top: 15px;
+    font-size: 0.85rem;
+    color: #666;
+    font-style: italic;
+    display: none; /* Hidden by default, shown on mobile */
+}
+
+@media (max-width: 600px) {
+    .qr-hint {
+        display: block;
+    }
 }
 
 .actions {
