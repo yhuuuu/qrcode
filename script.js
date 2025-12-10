@@ -181,62 +181,18 @@ function setupEventListeners(form, urlInput, qrResult, qrCode, downloadBtn, clea
         const canvas = qrCode;
         const url = canvas.toDataURL('image/png', 1.0); // Highest quality
         
-        // For iOS Safari, create a temporary link
         const link = document.createElement('a');
         link.download = 'qrcode.png';
         link.href = url;
-        
-        // For iOS, we need to trigger download differently
-        // Open in new tab first, then user can long-press to save
-        if (/iPad|iPhone|iPod/.test(navigator.userAgent)) {
-            // Open image in new tab for iOS users to save
-            const newWindow = window.open();
-            if (newWindow) {
-                newWindow.document.write(`
-                    <html>
-                        <head><title>QR Code</title></head>
-                        <body style="margin:0;padding:20px;background:#f5f5f5;display:flex;justify-content:center;align-items:center;min-height:100vh;">
-                            <div style="text-align:center;">
-                                <img src="${url}" style="max-width:100%;height:auto;border:1px solid #ddd;border-radius:8px;background:white;padding:20px;" alt="QR Code">
-                                <p style="margin-top:20px;color:#666;">长按图片保存到相册</p>
-                                <p style="margin-top:10px;color:#666;font-size:14px;">Long press image to save to Photos</p>
-                            </div>
-                        </body>
-                    </html>
-                `);
-            } else {
-                // Popup blocked, use direct download
-                link.click();
-            }
-        } else {
-            // For desktop and Android, use direct download
-            link.click();
-        }
+        link.click();
     }
     
     downloadBtn.addEventListener('click', () => {
         saveQRCodeToDevice();
     });
     
-    // Add long-press hint for mobile users
-    if (/iPad|iPhone|iPod|Android/.test(navigator.userAgent)) {
-        downloadBtn.textContent = '保存到相册 / Save to Photos';
-        // Show hint text on mobile
-        const hint = document.getElementById('qrHint');
-        if (hint) {
-            hint.style.display = 'block';
-        }
-    }
-    
-    // Make QR code image downloadable on long-press (iOS)
-    // This allows users to long-press the QR code image itself to save
-    qrCode.addEventListener('contextmenu', (e) => {
-        // Allow default context menu on desktop
-        if (!/iPad|iPhone|iPod/.test(navigator.userAgent)) {
-            return;
-        }
-        // On iOS, the default long-press will show save option
-    });
+    // Ensure consistent button text
+    downloadBtn.textContent = 'Save QR Code';
 
     clearBtn.addEventListener('click', () => {
         urlInput.value = '';

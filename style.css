@@ -128,23 +128,8 @@ h1 {
     display: block;
     max-width: 100%;
     height: auto;
-    -webkit-touch-callout: default; /* Enable long-press on iOS */
     user-select: none;
     -webkit-user-select: none;
-}
-
-.qr-hint {
-    margin-top: 15px;
-    font-size: 0.85rem;
-    color: #666;
-    font-style: italic;
-    display: none; /* Hidden by default, shown on mobile */
-}
-
-@media (max-width: 600px) {
-    .qr-hint {
-        display: block;
-    }
 }
 
 .actions {

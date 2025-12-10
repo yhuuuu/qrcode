@@ -9,7 +9,7 @@ A simple, modern web application that converts web URLs into QR codes.
 - ⚡ Fast QR code generation
 - 💾 Download QR codes as PNG images
 - 📸 **Save to iOS Photo Album** - QR codes can be saved directly to your photo album on mobile devices
-- 🔗 **iOS Recognition** - Saved QR codes are automatically recognized by iOS, allowing you to long-press and open the link directly from Photos
+- 🔗 **iOS Recognition** - Saved QR codes are automatically recognized by iOS; open the image in Photos to get the link prompt
 - ✨ Smooth animations and transitions
 - 🔍 URL validation and auto-formatting
 - 🌐 Works offline - all dependencies are bundled locally
@@ -21,21 +21,14 @@ A simple, modern web application that converts web URLs into QR codes.
 2. Enter a web URL in the input field (e.g., `https://example.com` or just `example.com`)
 3. Click "Generate QR Code" or press Enter
 4. The QR code will appear below
-5. Click "Save to Photos" to download it as a PNG image
+5. Click "Save QR Code" to download it as a PNG image
 6. Click "Clear" to reset and start over
 
 ### Mobile (iOS/Android)
 1. Open `index.html` in your mobile browser
 2. Enter a web URL and generate the QR code
-3. **Save to Photo Album:**
-   - **Method 1:** Click the "Save to Photos" button
-   - **Method 2:** Long-press the QR code image and select "Save Image" or "Add to Photos"
-4. **Using the saved QR code:**
-   - Open your Photos app
-   - Find the saved QR code
-   - Long-press the QR code image
-   - iOS will automatically detect it and show an "Open Link" option
-   - Tap to open the website directly!
+3. Tap **Save QR Code** to save the PNG
+4. Open the QR code image in Photos, long-press it, choose “Open in Browser,” and your phone will open the link for you.
 
 ## Technical Details
 
@@ -63,7 +56,7 @@ This is a client-side only application. Simply open `index.html` in your browser
 
 ### iOS Photo Album Integration
 - QR codes are generated with high quality and error correction for optimal iOS recognition
-- Saved QR codes in your Photos app can be long-pressed to open the link directly
+- Open the saved QR code in Photos; iOS will show a link banner you can tap to open
 - No need to use a separate QR code scanner app - iOS recognizes QR codes natively
 
 ### Offline Support
